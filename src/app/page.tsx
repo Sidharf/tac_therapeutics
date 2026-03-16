@@ -1,16 +1,5 @@
-"use client";
-
-import dynamic from "next/dynamic";
-
-const Astrocyte3D = dynamic(
-  () => import("@/components/features/astrocyte/Astrocyte3D"),
-  { ssr: false }
-);
-
-const StarryCursor = dynamic(
-  () => import("@/components/features/starrycursor/StarryCursor"),
-  { ssr: false }
-);
+import StarryCursor from "@/components/features/starrycursor/StarryCursor";
+import AstrocyteLoader from "@/components/AstrocyteLoader";
 
 function TacLogo({ height = 46, variant = "dark" }: { height?: number; variant?: "dark" | "light" }) {
   const textFill = variant === "light" ? "#ffffff" : "#1b144f";
@@ -93,7 +82,7 @@ export default function Home() {
       <section id="about" className="hero">
         <div className="hero-bg" />
         <div className="astrocyte-3d-wrap">
-          <Astrocyte3D />
+          <AstrocyteLoader />
         </div>
         <div className="hero-content">
           <p className="eyebrow">Pioneering Astrocyte Biology</p>

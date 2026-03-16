@@ -404,9 +404,7 @@ export default function Astrocyte3D() {
       >
         <ambientLight intensity={0.3} color="#F5A94A" />
         <pointLight position={[4, 4, 4]} intensity={4} color="#E8813A" />
-        <pointLight position={[-4, -3, 3]} intensity={2.5} color="#F5A94A" />
-        <pointLight position={[0, -3, -5]} intensity={4} color="#FF9040" />
-        <pointLight position={[3, 2, -4]} intensity={3} color="#F5A94A" />
+        <pointLight position={[-2, -2, -3]} intensity={3.5} color="#F5A94A" />
         <pointLight position={[0, 0, 5]} intensity={1.5} color="#ffffff" />
         <AstrocyteCell />
       </Canvas>
