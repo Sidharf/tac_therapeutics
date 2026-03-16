@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAC Therapeutics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --navy:#1B2056; --orange:#E8813A; --amber:#F5A94A; }
+  body { font-family:'DM Sans',sans-serif; background:#1A1A1A; color:#E8E0D0; overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    padding:20px 48px; display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(to bottom,rgba(26,26,26,0.88),transparent);
+  }
+  .logo-circle {
+    width:26px; height:26px; background:radial-gradient(circle at 40% 38%,#F0E8D8,#C8B898);
+    border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    margin:0 1px; position:relative; top:-1px;
+  }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a { color:rgba(232,224,208,0.7); text-decoration:none; font-size:12px; font-weight:400; letter-spacing:0.8px; text-transform:uppercase; transition:color .2s; }
+  .nav-links a:hover { color:var(--orange); }
+  .nav-cta { background:var(--navy); color:#fff!important; padding:9px 20px; border-radius:2px; }
+
+  .hero { position:relative; width:100%; height:100vh; min-height:700px; overflow:hidden; display:flex; align-items:center; }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 55% at 15% 50%, rgba(255,144,64,0.22) 0%, transparent 65%),
+      linear-gradient(158deg, #1a1a1b 0%, #1e1e1f 28%, #7e491e 48%, #d45a2a 62%, #e8882a 75%, #f0b050 100%);
+  }
+  .astrocyte-wrap { position:absolute; left:-6%; top:0; width:75%; height:100%; pointer-events:none; }
+  .astrocyte-wrap svg { width:auto; height:100%; max-width:none; }
+
+  @keyframes twinkle-a { 0%,100%{opacity:1} 45%{opacity:0.08} }
+  @keyframes twinkle-b { 0%,100%{opacity:0.85} 38%{opacity:0.05} }
+  @keyframes twinkle-c { 0%,100%{opacity:0.75} 52%{opacity:0.1} }
+
+  .tw-tiny circle { animation:twinkle-b 5s ease-in-out infinite; }
+  .tw-tiny circle:nth-child(2n) { animation-name:twinkle-a; animation-duration:6.2s; animation-delay:-2.1s; }
+  .tw-tiny circle:nth-child(3n) { animation-name:twinkle-c; animation-duration:5.7s; animation-delay:-3.8s; }
+  .tw-tiny circle:nth-child(4n) { animation-duration:7.1s; animation-delay:-1.3s; }
+  .tw-tiny circle:nth-child(5n) { animation-name:twinkle-a; animation-duration:6.5s; animation-delay:-4.9s; }
+
+  .tw-small circle { animation:twinkle-a 5.5s ease-in-out infinite; }
+  .tw-small circle:nth-child(2n) { animation-name:twinkle-c; animation-duration:6.8s; animation-delay:-2.7s; }
+  .tw-small circle:nth-child(3n) { animation-name:twinkle-b; animation-duration:5.2s; animation-delay:-1.1s; }
+  .tw-small circle:nth-child(4n) { animation-duration:7.4s; animation-delay:-5.2s; }
+
+  .tw-med circle { animation:twinkle-c 6s ease-in-out infinite; }
+  .tw-med circle:nth-child(2n) { animation-name:twinkle-a; animation-duration:5.4s; animation-delay:-2.3s; }
+  .tw-med circle:nth-child(3n) { animation-name:twinkle-b; animation-duration:7.2s; animation-delay:-4.1s; }
+  .tw-med circle:nth-child(4n) { animation-duration:6.6s; animation-delay:-0.8s; }
+  .tw-med circle:nth-child(5n) { animation-name:twinkle-c; animation-duration:5.9s; animation-delay:-3.5s; }
+
+  .tw-large circle { animation:twinkle-b 5.8s ease-in-out infinite; }
+  .tw-large circle:nth-child(2n) { animation-name:twinkle-a; animation-duration:7s; animation-delay:-1.6s; }
+  .tw-large circle:nth-child(3n) { animation-name:twinkle-c; animation-duration:6.3s; animation-delay:-4.4s; }
+
+  .tw-biggest circle { animation:twinkle-a 6.5s ease-in-out infinite; }
+  .tw-biggest circle:nth-child(2n) { animation-name:twinkle-b; animation-duration:7.8s; animation-delay:-2.5s; }
+  .tw-biggest circle:nth-child(3n) { animation-name:twinkle-c; animation-duration:6s; animation-delay:-5s; }
+
+  #sc { position:absolute; inset:0; pointer-events:none; }
+
+  .hero-content { position:relative; z-index:10; margin-left:auto; margin-right:5%; max-width:420px; text-align:right; }
+  .eyebrow { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--orange); margin-bottom:18px; }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:60px; font-weight:300; line-height:1.05; color:#F0E8D8; margin-bottom:26px; letter-spacing:-1px; }
+  .hero-title em { font-style:italic; color:var(--amber); }
+  .hero-sub { font-size:14px; line-height:1.8; color:rgba(240,232,216,0.6); font-weight:300; margin-bottom:40px; }
+  .btns { display:flex; gap:14px; justify-content:flex-end; }
+  .btn-p { background:var(--navy); color:#fff; padding:13px 30px; font-size:12px; letter-spacing:.5px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; border-radius:2px; }
+  .btn-g { background:transparent; color:rgba(240,232,216,0.8); padding:13px 30px; font-size:12px; letter-spacing:.5px; border:1px solid rgba(240,232,216,0.22); cursor:pointer; font-family:'DM Sans',sans-serif; border-radius:2px; transition:border-color .2s,color .2s; }
+  .btn-g:hover { border-color:var(--orange); color:var(--orange); }
+
+  .stats { background:var(--navy); padding:32px 48px; display:grid; grid-template-columns:repeat(3,1fr); }
+  .stat { text-align:center; padding:0 20px; border-right:1px solid rgba(255,255,255,0.1); }
+  .stat:last-child { border-right:none; }
+  .stat-n { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:300; color:var(--amber); line-height:1; margin-bottom:5px; }
+  .stat-l { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.45); }
+
+  .science { padding:90px 48px; background:#111; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+  .sec-lbl { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--orange); margin-bottom:18px; }
+  .sec-title { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:300; line-height:1.1; color:#F0E8D8; margin-bottom:22px; }
+  .sec-body { font-size:14px; line-height:1.85; color:rgba(232,224,208,0.55); font-weight:300; margin-bottom:28px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { background:rgba(232,129,58,0.1); border:1px solid rgba(232,129,58,0.28); color:var(--orange); padding:5px 14px; font-size:11px; border-radius:2px; }
+
+  .pipeline { padding:90px 48px; background:#0F0F0F; }
+  .pipe-hdr { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:50px; }
+  .pipe-title { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:300; color:#F0E8D8; }
+  .pipe-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .pcard { background:#1A1A1A; padding:30px 26px; border-left:3px solid transparent; transition:border-color .3s,background .3s; cursor:pointer; }
+  .pcard:hover,.pcard.on { border-left-color:var(--orange); background:#1E1810; }
+  .cphase { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--orange); margin-bottom:7px; }
+  .cname { font-family:'Cormorant Garamond',serif; font-size:22px; color:#F0E8D8; margin-bottom:7px; }
+  .cind { font-size:12px; color:rgba(232,224,208,0.48); margin-bottom:18px; line-height:1.5; }
+  .pbar { height:3px; background:rgba(255,255,255,0.1); border-radius:1px; overflow:hidden; }
+  .pfill { height:100%; background:linear-gradient(to right,var(--orange),var(--amber)); border-radius:1px; }
+  .plbls { display:flex; justify-content:space-between; margin-top:7px; }
+  .plbls span { font-size:9px; letter-spacing:.5px; color:rgba(232,224,208,0.28); text-transform:uppercase; }
+  .plbls span.cur { color:var(--orange); }
+
+  footer { background:var(--navy); padding:56px 48px 36px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; }
+  .fbrand p { font-size:13px; line-height:1.7; color:rgba(255,255,255,0.38); margin-top:14px; max-width:250px; }
+  .fcol h4 { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.38); margin-bottom:18px; }
+  .fcol a { display:block; color:rgba(255,255,255,0.6); text-decoration:none; font-size:13px; margin-bottom:9px; transition:color .2s; }
+  .fcol a:hover { color:var(--orange); }
+  .fbot { background:var(--navy); padding:18px 48px; border-top:1px solid rgba(255,255,255,0.07); display:flex; justify-content:space-between; }
+  .fbot p { font-size:11px; color:rgba(255,255,255,0.28); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188.7 107.19" height="46" style="display:block;">
+      <defs><style>.cls-1{fill:#252368;font-family:ArialMT,Arial;font-size:30.42px;}.cls-2{fill:none;stroke:#f68c28;stroke-miterlimit:10;stroke-width:7px;}.cls-3{fill:#1b144f;}.cls-4{fill:#e4d0b8;}</style></defs>
+      <path class="cls-3" d="M49.02,12.02h-14.87v48.88c.07,1.16.09,2.87-.26,4.91-.34,2.03-.53,3.06-1.36,3.74-.76.62-1.39.42-4.91.39-3.86-.04-4.56.19-5.4-.51-.82-.69-1.02-1.66-1.38-3.4-.44-2.11-.39-3.91-.28-5.14V12.02H5.69c-.48.06-3.84.41-5.19-1.54C-.01,9.74,0,8.65,0,6.48c.01-2.27.02-3.41.57-4.19C1.94.38,5.2.72,5.69.78h43.33c.33-.05,3.73-.49,5.26,1.56.74,1,.74,2.17.72,4.14-.01,1.93-.02,3.05-.74,4.01-1.52,2.03-4.88,1.59-5.23,1.54Z"/>
+      <path class="cls-3" d="M188.49,47.89c.65,1.97-.23,3.74-1.58,6.95-1.06,2.49-2.72,4.94-4.98,7.34-2.26,2.4-5.16,4.35-8.68,5.85-3.52,1.5-7.62,2.25-12.3,2.25-3.55,0-6.78-.34-9.69-1.01-2.91-.67-5.55-1.72-7.92-3.14-2.37-1.42-4.55-3.3-6.54-5.62-1.78-2.11-3.29-4.48-4.54-7.09-1.25-2.62-2.2-5.41-2.82-8.38-.63-2.97-.94-6.12-.94-9.46,0-5.42.79-10.27,2.36-14.55,1.58-4.28,3.83-7.95,6.77-10.99,2.94-3.04,6.38-5.36,10.33-6.95,3.95-1.59,8.15-2.39,12.62-2.39,5.45,0,10.3,1.09,14.55,3.26,4.25,2.17,7.51,4.86,9.78,8.05,2.16,3.05,4.39,5.98,3.4,9.06-1.22,3.8-6.69,6.12-9.57,4.68-1.19-.59-1.36-1.35-2.91-4.27-1.78-3.34-3.86-5.83-6.27-7.48-2.4-1.65-5.36-2.48-8.88-2.48-5.6,0-10.06,2.13-13.38,6.38-3.32,4.25-4.98,10.3-4.98,18.13,0,5.23.73,9.59,2.2,13.06,1.47,3.47,3.55,6.07,6.24,7.78,2.69,1.71,5.84,2.57,9.45,2.57,3.92,0,7.23-.97,9.94-2.91s4.75-4.8,6.13-8.56c.99-2.7,1.02-3.61,2.16-4.34,2.74-1.76,8.79.41,10.05,4.25Z"/>
+      <circle class="cls-4" cx="90.78" cy="34.48" r="34.26"/>
+      <path class="cls-2" d="M84.75,3.53c7.77-.81,15.3,15.54,20.59,27.01,6.66,14.44,9.89,28.19,8.15,28.93-1.47.62-4.35-8.87-14.67-15.89-3.4-2.31-10.46-7.12-17.93-5.7-11.15,2.11-15.55,16.64-17.61,15.71-2.07-.94,2.5-15.71,8.24-29.15,5.82-13.63,8.82-20.45,13.22-20.9Z"/>
+      <text class="cls-1" transform="translate(16.35 97.31) scale(1.02 1)"><tspan x="0" y="0">therapeutics</tspan></text>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Science</a></li><li><a href="#">Pipeline</a></li><li><a href="#">About</a></li><li><a href="#">Publications</a></li><li><a href="#" class="nav-cta">Investors</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="sc"></canvas>
+  <div class="astrocyte-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMinYMid meet">
+  <defs><style>.st0 { fill: #876944; } .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13 { isolation: isolate; } .st0, .st1, .st2, .st3, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13 { opacity: .4; } .st1 { fill: #000a01; } .st2 { fill: #5f3227; } .st3 { fill: #e3856e; } .st5 { fill: #252368; } .st6 { fill: #89714e; } .st16 { stroke: #f68c28; stroke-miterlimit: 10; stroke-width: 7px; fill: none; } .st17 { stroke: #fff; stroke-width: .8px; fill: none; } .st18 { fill: #fff; } .st19 { fill: #1b144f; } .st7 { fill: #ca6a4f; } .st20 { opacity: .9; } .st21 { opacity: .8; } .st22 { opacity: .7; } .st23 { opacity: .6; } .st8 { fill: #a48460; } .st9 { fill: #600b00; } .st10 { fill: #7a6946; } .st11 { fill: #c1a574; } .st12 { fill: #bb5a3f; } .st24 { fill: #e4d0b8; } .st13 { fill: #a54122; }</style></defs>
+  <g><path class="st2" d="M526.8-150.9c-6.3-3.4-5.8-6,1.4-7.7l7.7,1.4-1.4,7.7c22,26.5,3.3,92.9-27.7,106.6l-10,34.4c-.7,35.6-13,95.8-48,106.5-6.7,16.2-12.3,17.8-16.9,4.9-2.8-5.7-4.9-11.3-4.4-16.7,3.1-33.6,64.4-214.6,83.9-228.9,4.6-3.4,9.9-6,15.4-8.3h0Z"/></g>
+  </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">Pioneering Astrocyte Biology</p>
+    <h1 class="hero-title">Where cells<br>become<br><em>medicines</em></h1>
+    <p class="hero-sub">TAC Therapeutics harnesses the untapped potential of astrocytes — the brain's most abundant cells — to develop transformative therapies for neurological disease.</p>
+    <div class="btns">
+      <button class="btn-g">Our Science</button>
+      <button class="btn-p">View Pipeline →</button>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Programs in Development</div></div>
+  <div class="stat"><div class="stat-n">12</div><div class="stat-l">Peer-Reviewed Publications</div></div>
+  <div class="stat"><div class="stat-n">2025</div><div class="stat-l">Founded</div></div>
+</div>
+
+<section class="science">
+  <div>
+    <p class="sec-lbl">Our Approach</p>
+    <h2 class="sec-title">The astrocyte as<br>therapeutic target</h2>
+    <p class="sec-body">Astrocytes are the unsung architects of the central nervous system. For decades overshadowed by neurons, they now govern synaptic transmission, neuroinflammation, and metabolic homeostasis — making them central to conditions from ALS to glioblastoma.<br><br>Our TAC platform enables precise modulation of astrocyte states, unlocking therapeutic opportunities that conventional approaches have missed.</p>
+    <div class="tags">
+      <span class="tag">Astrogliosis</span><span class="tag">Neuroinflammation</span>
+      <span class="tag">ALS</span><span class="tag">Glioblastoma</span><span class="tag">Alzheimer's Disease</span>
+    </div>
+  </div>
+  <svg viewBox="0 0 400 360" style="width:100%;height:320px">
+    <defs><radialGradient id="ng" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#3A1A08" stop-opacity=".85"/><stop offset="100%" stop-color="#111" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="200" cy="180" rx="175" ry="155" fill="url(#ng)"/>
+    <line x1="200" y1="180" x2="78" y2="78" stroke="#E8813A" stroke-width="1" opacity=".28"/>
+    <line x1="200" y1="180" x2="322" y2="88" stroke="#E8813A" stroke-width="1" opacity=".24"/>
+    <line x1="200" y1="180" x2="362" y2="200" stroke="#E8813A" stroke-width="1" opacity=".28"/>
+    <line x1="200" y1="180" x2="302" y2="302" stroke="#E8813A" stroke-width="1" opacity=".24"/>
+    <line x1="200" y1="180" x2="98" y2="302" stroke="#E8813A" stroke-width="1" opacity=".2"/>
+    <line x1="200" y1="180" x2="38" y2="218" stroke="#E8813A" stroke-width="1" opacity=".2"/>
+    <line x1="200" y1="180" x2="182" y2="48" stroke="#E8813A" stroke-width="1" opacity=".28"/>
+    <circle cx="78" cy="78" r="7" fill="none" stroke="#E8813A" stroke-width="1.5" opacity=".55"/><circle cx="78" cy="78" r="3" fill="#E8813A" opacity=".65"/>
+    <circle cx="322" cy="88" r="6" fill="none" stroke="#E8813A" stroke-width="1.5" opacity=".5"/><circle cx="322" cy="88" r="2.5" fill="#E8813A" opacity=".6"/>
+    <circle cx="362" cy="200" r="8" fill="none" stroke="#F5A94A" stroke-width="1.5" opacity=".6"/><circle cx="362" cy="200" r="3.5" fill="#F5A94A" opacity=".7"/>
+    <circle cx="302" cy="302" r="6" fill="none" stroke="#E8813A" stroke-width="1.5" opacity=".5"/><circle cx="302" cy="302" r="2.5" fill="#E8813A" opacity=".6"/>
+    <circle cx="98" cy="302" r="7" fill="none" stroke="#E8813A" stroke-width="1.5" opacity=".52"/><circle cx="98" cy="302" r="3" fill="#E8813A" opacity=".62"/>
+    <circle cx="38" cy="218" r="5" fill="none" stroke="#E8813A" stroke-width="1" opacity=".42"/><circle cx="38" cy="218" r="2" fill="#E8813A" opacity=".5"/>
+    <circle cx="182" cy="48" r="6" fill="none" stroke="#F5A94A" stroke-width="1.5" opacity=".52"/><circle cx="182" cy="48" r="2.5" fill="#F5A94A" opacity=".62"/>
+    <circle cx="200" cy="180" r="65" fill="none" stroke="#E8813A" stroke-width="0.8" opacity=".3"/>
+    <circle cx="200" cy="180" r="38" fill="#3A1A08" opacity=".75"/>
+    <circle cx="200" cy="180" r="38" fill="none" stroke="#F5A94A" stroke-width="1.5" opacity=".65"/>
+    <circle cx="200" cy="180" r="20" fill="#5A2A10" opacity=".8"/>
+    <circle cx="200" cy="180" r="7" fill="#F5A94A" opacity=".88"/>
+  </svg>
+</section>
+
+<section class="pipeline">
+  <div class="pipe-hdr">
+    <div><p class="sec-lbl">Clinical Pipeline</p><h2 class="pipe-title">Programs in Development</h2></div>
+    <button class="btn-g">Full Pipeline →</button>
+  </div>
+  <div class="pipe-grid">
+    <div class="pcard on"><p class="cphase">Phase I/II</p><h3 class="cname">TAC-001</h3><p class="cind">Amyotrophic Lateral Sclerosis (ALS)<br>Astrocyte reactive state modulator</p><div class="pbar"><div class="pfill" style="width:55%"></div></div><div class="plbls"><span class="cur">Preclinical</span><span class="cur">Phase I</span><span>Phase II</span><span>Phase III</span></div></div>
+    <div class="pcard"><p class="cphase">Preclinical</p><h3 class="cname">TAC-002</h3><p class="cind">Glioblastoma Multiforme<br>Astrocyte–tumor crosstalk inhibitor</p><div class="pbar"><div class="pfill" style="width:28%"></div></div><div class="plbls"><span class="cur">Preclinical</span><span>Phase I</span><span>Phase II</span><span>Phase III</span></div></div>
+    <div class="pcard"><p class="cphase">Discovery</p><h3 class="cname">TAC-003</h3><p class="cind">Alzheimer's Disease<br>Astrocytic lipid homeostasis program</p><div class="pbar"><div class="pfill" style="width:12%"></div></div><div class="plbls"><span class="cur">Discovery</span><span>Preclinical</span><span>Phase I</span><span>Phase II</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">
+    <div style="display:flex;align-items:center;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188.7 107.19" height="40" style="display:block;">
+      <defs><style>.cls-1{fill:#e4d0b8;font-family:ArialMT,Arial;font-size:30.42px;}.cls-2{fill:none;stroke:#f68c28;stroke-miterlimit:10;stroke-width:7px;}.cls-3{fill:#e4d0b8;}.cls-4{fill:#e4d0b8;}</style></defs>
+      <path class="cls-3" d="M49.02,12.02h-14.87v48.88c.07,1.16.09,2.87-.26,4.91-.34,2.03-.53,3.06-1.36,3.74-.76.62-1.39.42-4.91.39-3.86-.04-4.56.19-5.4-.51-.82-.69-1.02-1.66-1.38-3.4-.44-2.11-.39-3.91-.28-5.14V12.02H5.69c-.48.06-3.84.41-5.19-1.54C-.01,9.74,0,8.65,0,6.48c.01-2.27.02-3.41.57-4.19C1.94.38,5.2.72,5.69.78h43.33c.33-.05,3.73-.49,5.26,1.56.74,1,.74,2.17.72,4.14-.01,1.93-.02,3.05-.74,4.01-1.52,2.03-4.88,1.59-5.23,1.54Z"/>
+      <path class="cls-3" d="M188.49,47.89c.65,1.97-.23,3.74-1.58,6.95-1.06,2.49-2.72,4.94-4.98,7.34-2.26,2.4-5.16,4.35-8.68,5.85-3.52,1.5-7.62,2.25-12.3,2.25-3.55,0-6.78-.34-9.69-1.01-2.91-.67-5.55-1.72-7.92-3.14-2.37-1.42-4.55-3.3-6.54-5.62-1.78-2.11-3.29-4.48-4.54-7.09-1.25-2.62-2.2-5.41-2.82-8.38-.63-2.97-.94-6.12-.94-9.46,0-5.42.79-10.27,2.36-14.55,1.58-4.28,3.83-7.95,6.77-10.99,2.94-3.04,6.38-5.36,10.33-6.95,3.95-1.59,8.15-2.39,12.62-2.39,5.45,0,10.3,1.09,14.55,3.26,4.25,2.17,7.51,4.86,9.78,8.05,2.16,3.05,4.39,5.98,3.4,9.06-1.22,3.8-6.69,6.12-9.57,4.68-1.19-.59-1.36-1.35-2.91-4.27-1.78-3.34-3.86-5.83-6.27-7.48-2.4-1.65-5.36-2.48-8.88-2.48-5.6,0-10.06,2.13-13.38,6.38-3.32,4.25-4.98,10.3-4.98,18.13,0,5.23.73,9.59,2.2,13.06,1.47,3.47,3.55,6.07,6.24,7.78,2.69,1.71,5.84,2.57,9.45,2.57,3.92,0,7.23-.97,9.94-2.91s4.75-4.8,6.13-8.56c.99-2.7,1.02-3.61,2.16-4.34,2.74-1.76,8.79.41,10.05,4.25Z"/>
+      <circle class="cls-4" cx="90.78" cy="34.48" r="34.26"/>
+      <path class="cls-2" d="M84.75,3.53c7.77-.81,15.3,15.54,20.59,27.01,6.66,14.44,9.89,28.19,8.15,28.93-1.47.62-4.35-8.87-14.67-15.89-3.4-2.31-10.46-7.12-17.93-5.7-11.15,2.11-15.55,16.64-17.61,15.71-2.07-.94,2.5-15.71,8.24-29.15,5.82-13.63,8.82-20.45,13.22-20.9Z"/>
+      <text class="cls-1" transform="translate(16.35 97.31) scale(1.02 1)"><tspan x="0" y="0">therapeutics</tspan></text>
+    </svg></div>
+    <p>Targeting the brain's most abundant cell to build transformative medicines for patients with serious neurological disease.</p>
+  </div>
+  <div class="fcol"><h4>Company</h4><a href="#">About Us</a><a href="#">Leadership</a><a href="#">Careers</a><a href="#">News</a></div>
+  <div class="fcol"><h4>Research</h4><a href="#">Platform</a><a href="#">Pipeline</a><a href="#">Publications</a><a href="#">Collaborations</a></div>
+  <div class="fcol"><h4>Investors</h4><a href="#">Overview</a><a href="#">Financials</a><a href="#">Governance</a><a href="#">Contact IR</a></div>
+</footer>
+<div class="fbot"><p>© 2026 TAC Therapeutics. All rights reserved.</p><p>Privacy Policy · Terms of Use</p></div>
+
+<script>
+const canvas = document.getElementById('sc');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width=canvas.offsetWidth; canvas.height=canvas.offsetHeight; }
+resize();
+const stars = Array.from({length:90},()=>({
+  x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+  r:Math.random()*1.6+0.2, op:Math.random()*0.45+0.06,
+  sp:Math.random()*0.12+0.03, ph:Math.random()*Math.PI*2
+}));
+let t=0;
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height); t+=0.007;
+  stars.forEach(s=>{
+    const p=s.op+Math.sin(t*s.sp+s.ph)*0.18;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,255,255,${Math.max(0,Math.min(1,p))})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+window.addEventListener('resize',resize);
+</script>
+</body>
+</html>
